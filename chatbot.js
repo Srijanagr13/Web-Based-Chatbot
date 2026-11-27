@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000/chat";
+const API_URL = "https://web-based-chatbot.onrender.com/chat";
 
 let chatHistory = [];
 
