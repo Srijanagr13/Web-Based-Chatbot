@@ -5,13 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aries AI</title>
+  <link rel="icon" type="image/png" href="images/Neon AI Orbit Logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <nav class="navbar">
     <div class="navdiv">
-      <div class="logo"><a href="#">AriesAI</a></div>
+      <div class="logo">
+        <a href="#"><img src="images/Neon AI Orbit Logo.png"></a>
+        <a href="#">AriesAI</a>
+      </div>
       <ul>
         <li><a href="#">Home</a></li>
         <li><a href="#">About</a></li>
@@ -32,14 +36,17 @@
     </div>
     <div id="chatWindow" class="chatWindow"></div>
   </div>
-  <div class="wholebox">
-    <button class="sendbutton">
-      <img class="sendbuttonlogo" src="images/chatbotsend.png">
-    </button>
-    <!-- <img class="aiIcon" src="aiicon.avif"> -->
-    <input id="inputbox" type="text" placeholder="Ask the AI ">
+  <div class="input-container">
+    <div class="wholebox">
+      <button class="sendbutton">
+        <img class="sendbuttonlogo" src="images/chatbotsend.png">
+      </button>
+      <!-- <img class="aiIcon" src="aiicon.avif"> -->
+      <input id="inputbox" type="text" placeholder="Ask the AI ">
+    </div>
     <button class="resetChat"> <img class="resetChatlogo" src="images/resetChat.png"></button>
   </div>
+
   <!--<img class="aiImage" src="fightingrobonew.png">-->
   <script src="chatbot.js"></script>
 </body>
