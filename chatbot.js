@@ -1,6 +1,4 @@
-
 const API_URL = "https://web-based-chatbot.onrender.com/chat";
-
 let chatHistory = [];
 
 const sendMessage = async () => {
