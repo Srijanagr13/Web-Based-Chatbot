@@ -2,6 +2,7 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
+const path = require("path");
 
 dotenv.config();
 console.log(
@@ -13,6 +14,21 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+// Serve frontend files
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.use("/images", express.static(path.join(__dirname, "images")));
+app.use("/jarvis", express.static(path.join(__dirname, "jarvis")));
+
+app.get("/style.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "style.css"));
+});
+
+app.get("/chatbot.js", (req, res) => {
+    res.sendFile(path.join(__dirname, "chatbot.js"));
+});
 
 app.post("/chat", async (req, res) => {
     try {
