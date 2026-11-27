@@ -1,91 +1,89 @@
-const API_KEY = "";
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY}`;
+
+const API_URL = "http://localhost:3000/chat";
+
 let chatHistory = [];
 
 const sendMessage = async () => {
-    const userInput = document.getElementById("inputbox").value.trim();
+    const inputBox = document.getElementById("inputbox");
+    const userInput = inputBox.value.trim();
+
     if (userInput === "") return;
 
-    // Add user input to chat history and display it in the chat window
     chatHistory.push({
         role: "user",
         parts: [{ text: userInput }]
     });
 
     displayMessage(userInput, "user");
+    inputBox.value = "";
 
     try {
         const response = await fetch(API_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ contents: chatHistory })
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                chatHistory: chatHistory
+            })
         });
 
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error.message);
 
-        const aiResponse = data.candidates[0]?.content?.parts[0]?.text || "No response received";
-        console.log(aiResponse);
+        if (!response.ok) {
+            throw new Error(data.error?.message || data.error || "API request failed");
+        }
 
-        // Add AI response to chat history and display it in the chat window
+        const aiResponse =
+            data.candidates?.[0]?.content?.parts?.[0]?.text ||
+            "No response received";
+
         chatHistory.push({
-            role: "assistant",
+            role: "model",
             parts: [{ text: aiResponse }]
         });
 
         displayMessage(aiResponse, "ai");
 
     } catch (error) {
-        console.log(error);
+        console.error("Chatbot error:", error);
+        displayMessage("Sorry, something went wrong. Please try again.", "ai");
     }
-
-    // Clear input box after sending the message
-    document.getElementById("inputbox").value = "";
 };
 
 const displayMessage = (message, sender) => {
     const chatWindow = document.getElementById("chatWindow");
-    
+
     const messageDiv = document.createElement("div");
     messageDiv.classList.add("message");
     messageDiv.classList.add(`${sender}-message`);
 
-    messageDiv.innerHTML = message;
-    chatWindow.appendChild(messageDiv);
+    messageDiv.textContent = message;
 
-    // Scroll to the bottom of the chat window to show the latest message
+    chatWindow.appendChild(messageDiv);
     chatWindow.scrollTop = chatWindow.scrollHeight;
 };
 
-// Add event listener to input box for sending message on Enter key press
-document.getElementById("inputbox").addEventListener("keypress", function (e) {
+// Send message when Enter is pressed
+document.getElementById("inputbox").addEventListener("keypress", (e) => {
     if (e.key === "Enter") {
         sendMessage();
     }
 });
 
+// Send button
 document.querySelector(".sendbutton").addEventListener("click", sendMessage);
-document.querySelector(".sendbutton").addEventListener("click",()=>{
-    document.getElementById("inputbox").value = "";
-});
 
-
+// Reset chat
 document.querySelector(".resetChat").addEventListener("click", () => {
-    let resetButton = document.querySelector(".resetChat");
-    
-    // Add rotation class
+    const resetButton = document.querySelector(".resetChat");
+
     resetButton.classList.add("rotate");
 
-    // Remove rotation class after animation completes to allow repeated clicks
     setTimeout(() => {
         resetButton.classList.remove("rotate");
-    }, 500); // 0.5s = Animation duration
+    }, 500);
 
-    // Clear chat history
+    chatHistory = [];
     document.getElementById("chatWindow").innerHTML = "";
 });
-
-
-
-
-
