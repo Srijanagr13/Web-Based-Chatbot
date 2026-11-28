@@ -316,6 +316,7 @@ button a {
   body {
     min-height: 100vh;
     min-height: 100svh;
+    padding-bottom: 100px;
     background-attachment: scroll;
     background-position: center top;
   }
@@ -408,14 +409,19 @@ button a {
     padding: 9px 11px;
   }
 
-  .input-container {
+.input-container {
+    position: fixed;
+    z-index: 1000;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+
     width: calc(100% - 32px);
     max-width: 700px;
     gap: 8px;
-    margin: 14px auto 22px;
+    margin: 0 auto;
     transform: none;
-  }
-
+}
   .wholebox {
     height: 58px;
     padding: 7px 50px 7px 16px;
