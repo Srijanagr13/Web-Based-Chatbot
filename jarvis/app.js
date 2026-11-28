@@ -15,7 +15,7 @@ function speak(text) {
     }
 
     text_speak.rate = 0.90;
-    text_speak.pitch = 0.85;
+    text_speak.pitch = 0.7;
     text_speak.volume = 1;
 
     window.speechSynthesis.speak(text_speak);
