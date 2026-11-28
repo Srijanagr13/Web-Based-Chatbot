@@ -161,7 +161,7 @@ button a {
   padding: 12px;
   overflow-x: hidden;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.048);
   border-radius: 12px;
   backdrop-filter: blur(5px);
   scrollbar-width: thin;
@@ -256,21 +256,23 @@ button a {
 
 .sendbuttonlogo {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
 }
 
 /* Refresh button sits outside the input box */
 
 .resetChat {
-  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  width: 45px;
-  height: 45px;
+  width: 40px;
+  height: 50px;
   margin: 0;
-  padding: 4px;
-  transform: none;
+  padding: 0;
+  overflow: visible;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -278,10 +280,13 @@ button a {
 
 .resetChatlogo {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 220%;
+  height: 220%;
+  max-width: none;
   object-fit: contain;
+  transition: transform 0.3s ease;
 }
+
 
 /* Other existing UI elements */
 
@@ -300,12 +305,12 @@ button a {
   }
 
   to {
-    transform: rotate(180deg);
+    transform: rotate(360deg);
   }
 }
 
 .rotate {
-  animation: rotate360 0.3s linear;
+  animation: rotate360 0.5s linear;
 }
 
 /* ==============================
@@ -409,7 +414,7 @@ button a {
     padding: 9px 11px;
   }
 
-.input-container {
+  .input-container {
     position: fixed;
     z-index: 1000;
     bottom: calc(12px + env(safe-area-inset-bottom));
@@ -421,21 +426,24 @@ button a {
     gap: 8px;
     margin: 0 auto;
     transform: none;
-}
+  }
   .wholebox {
     height: 58px;
     padding: 7px 50px 7px 16px;
   }
 
-  .sendbutton,
-  .sendbuttonlogo {
+  .sendbutton {
     width: 36px;
     height: 36px;
   }
+  .sendbuttonlogo {
+    width: 90px;
+    height: 80px;
+  }
 
   .resetChat {
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
   }
 }
 
