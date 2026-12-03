@@ -11,7 +11,7 @@ function speak(text) {
     const text_speak = new SpeechSynthesisUtterance(text);
 
     if (jarvisVoice) {
-        utterance.voice = jarvisVoice;
+        text_speak.voice = jarvisVoice;
     }
 
     text_speak.rate = 0.90;
